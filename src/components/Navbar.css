@@ -1,0 +1,211 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  width: 100%;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 280ms var(--ease-expressive),
+    border-color 280ms var(--ease-expressive),
+    backdrop-filter 280ms var(--ease-expressive),
+    box-shadow 280ms var(--ease-expressive);
+}
+
+.navbar--scrolled {
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--outline);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 64px;
+}
+
+@media (min-width: 768px) {
+  .navbar__inner {
+    min-height: 74px;
+  }
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  min-height: 44px;
+}
+
+.navbar__brand:hover {
+  color: var(--text);
+}
+
+.navbar__logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+}
+
+.navbar__logo-text {
+  position: absolute;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--on-accent);
+  pointer-events: none;
+}
+
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-container);
+  border: 1px solid var(--outline);
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 0.72rem;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.navbar__link:hover {
+  color: var(--text);
+}
+
+.navbar__link--active {
+  color: var(--on-accent);
+}
+
+.navbar__link--active:hover {
+  color: var(--on-accent);
+}
+
+.navbar__active-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  z-index: 0;
+}
+
+.navbar__link-label {
+  position: relative;
+  z-index: 1;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.navbar__resume-btn {
+  display: none;
+  min-height: 42px;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.8125rem;
+}
+
+.navbar__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.navbar__mobile {
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
+  background: var(--surface);
+  border-top: 1px solid var(--outline);
+  border-bottom: 1px solid var(--outline);
+}
+
+.navbar__mobile-nav {
+  padding-block: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.navbar__mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.navbar__mobile-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+  border: 1px solid var(--outline);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.navbar__mobile-link--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.navbar__mobile-resume {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .navbar__resume-btn {
+    display: inline-flex;
+  }
+
+  .navbar__mobile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .navbar__links {
+    display: flex;
+  }
+
+  .navbar__menu-btn {
+    display: none;
+  }
+}

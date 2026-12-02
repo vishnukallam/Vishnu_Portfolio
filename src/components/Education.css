@@ -1,0 +1,136 @@
+.education__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.education__card {
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.education__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+}
+
+.education__icon {
+  position: absolute;
+  pointer-events: none;
+}
+
+.education__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.education__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.education__degree-pill {
+  display: inline-block;
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-container);
+  color: var(--on-accent-container);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+}
+
+.education__field {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.education__institution {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.education__cgpa-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-strong);
+}
+
+.education__cgpa-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.education__cgpa-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--accent);
+}
+
+.education__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.education__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.education__focus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.education__focus-pill {
+  padding: 0.35rem 0.82rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-container);
+  border: 1px solid var(--outline);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (min-width: 760px) {
+  .education__card {
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B6B" />
+      <stop offset="100%" stop-color="#818CF8" />
+    </linearGradient>
+  </defs>
+  <!-- Material 3 Cookie4 / Soft Clover inspired badge -->
+  <path
+    d="M50,6 C62,6 68,14 78,16 C88,18 94,28 94,40 C94,50 86,56 86,66 C86,78 78,88 66,90 C56,92 50,86 40,88 C28,90 16,84 12,72 C8,62 14,52 10,42 C6,30 14,16 26,12 C36,8 40,6 50,6 Z"
+    fill="url(#g)"
+  />
+  <text
+    x="50"
+    y="62"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-weight="800"
+    font-size="40"
+    fill="#13111C"
+  >V</text>
+</svg>

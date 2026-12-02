@@ -1,0 +1,168 @@
+/**
+ * Material Design 3 Inspired Design Tokens
+ *
+ * Every surface, container, border, and muted text token is derived tonally
+ * from the four exact base tokens of each theme — no unrelated hues.
+ */
+
+:root {
+  /* Typography */
+  --font-display: 'Google Sans', 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Google Sans', 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: clamp(1.5rem, 3.2vw, 2.25rem);
+  --text-4xl: clamp(1.75rem, 4.5vw, 3.15rem);
+  --text-hero: clamp(1.72rem, 5.2vw, 4.05rem);
+
+  /* Spacing & layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --container-max: 1180px;
+
+  /* M3 Expressive Corner Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* M3 Expressive Motion Curves */
+  --ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-theme: background-color 380ms var(--ease-expressive),
+    color 300ms var(--ease-expressive),
+    border-color 320ms var(--ease-expressive),
+    box-shadow 320ms var(--ease-expressive);
+
+  /* Z-index layers */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-loader: 100;
+}
+
+/* ==========================================================================
+   DARK THEME — "Midnight Indigo & Coral"
+   Base tokens:
+     --bg:       #13111C (deep violet-black)
+     --text:     #F3F4F6 (soft white)
+     --accent:   #FF6B6B (warm coral)
+     --accent-2: #818CF8 (periwinkle)
+   ========================================================================== */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Required base palette */
+  --bg: #13111C;
+  --text: #F3F4F6;
+  --accent: #FF6B6B;
+  --accent-2: #818CF8;
+
+  /* Derived M3 tonal surfaces (stepped lighter from #13111C) */
+  --surface: #1A1726;
+  --surface-container: #221E31;
+  --surface-container-high: #2B263D;
+  --surface-container-highest: #35304C;
+  --surface-glass: rgba(19, 17, 28, 0.78);
+
+  /* Derived text & outline hierarchy */
+  --text-muted: #BEBBD0; /* WCAG AAA on --bg and --surface-container */
+  --text-subtle: #9793AC; /* WCAG AA on --bg and --surface */
+  --outline: rgba(243, 244, 246, 0.14);
+  --outline-strong: rgba(243, 244, 246, 0.28);
+
+  /* Derived accent containers & accessible foregrounds */
+  --on-accent: #13111C; /* Deep violet-black on #FF6B6B -> ~5.98:1 WCAG AA */
+  --accent-hover: #FF8282;
+  --accent-container: rgba(255, 107, 107, 0.15);
+  --on-accent-container: #FFB3B3; /* > 8:1 on --surface-container */
+
+  --on-accent-2: #13111C; /* Deep violet-black on #818CF8 -> ~6.14:1 WCAG AA */
+  --accent-2-container: rgba(129, 140, 248, 0.16);
+  --on-accent-2-container: #C7CEFD; /* > 9:1 on --surface-container */
+
+  /* Accessible link / text accent */
+  --link-color: #818CF8;
+  --focus-ring: #FF6B6B;
+
+  /* Elevation shadows */
+  --shadow-sm: 0 4px 16px rgba(7, 5, 12, 0.35);
+  --shadow-md: 0 12px 32px rgba(7, 5, 12, 0.48);
+  --shadow-lg: 0 24px 56px rgba(5, 4, 10, 0.65);
+  --glow-accent: 0 0 36px rgba(255, 107, 107, 0.22);
+  --glow-accent-2: 0 0 36px rgba(129, 140, 248, 0.22);
+}
+
+/* ==========================================================================
+   LIGHT THEME — "Sage Green & Terracotta"
+   Base tokens:
+     --bg:       #F4F6F4 (pale sage tint)
+     --text:     #1F2923 (forest charcoal)
+     --accent:   #2D5A43 (deep botanical green)
+     --accent-2: #C86D51 (muted terracotta)
+   ========================================================================== */
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Required base palette */
+  --bg: #F4F6F4;
+  --text: #1F2923;
+  --accent: #2D5A43;
+  --accent-2: #C86D51;
+
+  /* Derived M3 tonal surfaces (stepped around #F4F6F4 & #2D5A43 tint) */
+  --surface: #FAFBF9;
+  --surface-container: #E9EEEA;
+  --surface-container-high: #DCE4DE;
+  --surface-container-highest: #CFD9D2;
+  --surface-glass: rgba(244, 246, 244, 0.84);
+
+  /* Derived text & outline hierarchy */
+  --text-muted: #43534A; /* > 7.5:1 on --bg, > 6.5:1 on --surface-container */
+  --text-subtle: #5B6B62; /* > 5.0:1 on --bg */
+  --outline: rgba(31, 41, 35, 0.13);
+  --outline-strong: rgba(31, 41, 35, 0.28);
+
+  /* Derived accent containers & accessible foregrounds */
+  --on-accent: #F4F6F4; /* Pale sage white on #2D5A43 -> ~7.05:1 WCAG AAA */
+  --accent-hover: #244936;
+  --accent-container: rgba(45, 90, 67, 0.12);
+  --on-accent-container: #1F4130; /* > 9:1 on --bg */
+
+  /* Terracotta (#C86D51) has ~3.4:1 contrast on #F4F6F4, so small text inside
+     terracotta-tinted containers always uses forest charcoal (#1F2923) */
+  --on-accent-2: #1F2923;
+  --accent-2-container: rgba(200, 109, 81, 0.15);
+  --on-accent-2-container: #1F2923;
+
+  /* Accessible link / text accent */
+  --link-color: #2D5A43;
+  --focus-ring: #2D5A43;
+
+  /* Elevation shadows */
+  --shadow-sm: 0 4px 16px rgba(31, 41, 35, 0.06);
+  --shadow-md: 0 12px 32px rgba(31, 41, 35, 0.09);
+  --shadow-lg: 0 24px 56px rgba(31, 41, 35, 0.14);
+  --glow-accent: 0 0 32px rgba(45, 90, 67, 0.14);
+  --glow-accent-2: 0 0 32px rgba(200, 109, 81, 0.16);
+}

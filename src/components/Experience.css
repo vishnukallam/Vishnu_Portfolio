@@ -1,0 +1,135 @@
+.experience__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.experience__card {
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.experience__aside {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.experience__badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+}
+
+.experience__badge-icon {
+  position: absolute;
+  pointer-events: none;
+}
+
+.experience__duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-container);
+  border: 1px solid var(--outline);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.experience__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.experience__role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.experience__company {
+  margin: 0.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.experience__sep {
+  opacity: 0.6;
+}
+
+.experience__client {
+  color: var(--text);
+}
+
+.experience__highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.experience__highlight-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--text-muted);
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+.experience__check {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.experience__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.experience__tag {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-container);
+  border: 1px solid var(--outline);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (min-width: 760px) {
+  .experience__card {
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+  }
+
+  .experience__aside {
+    flex-direction: column;
+    align-items: center;
+    min-width: 140px;
+  }
+}
