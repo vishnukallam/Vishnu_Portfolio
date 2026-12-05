@@ -23,7 +23,7 @@ export interface ProfileData {
    * Optional path to an uploaded headshot (e.g. '/images/profile.jpg').
    * Leave undefined to render the expressive Material 3 monogram portrait placeholder.
    */
-  profileImage?: string;
+  profileImage?: 'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/profille.png';
 }
 
 export const PROFILE: ProfileData = {
