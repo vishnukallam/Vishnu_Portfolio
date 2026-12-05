@@ -137,6 +137,9 @@ export function Certifications() {
                 <div className="certs__body">
                   <span className="certs__issuer">{cert.issuer}</span>
                   <h3 className="certs__title">{cert.title}</h3>
+                  {cert.description && (
+                    <p className="certs__desc">{cert.description}</p>
+                  )}
 
                   <button
                     type="button"
@@ -198,6 +201,12 @@ export function Certifications() {
               </div>
 
               <div id="cert-modal-desc" className="certs-modal__stage">
+                {selectedCert.description && (
+                  <p className="certs-modal__desc">
+                    {selectedCert.description}
+                    {selectedCert.issuedDate ? ` Issued: ${selectedCert.issuedDate}.` : ''}
+                  </p>
+                )}
                 {selectedCert.imagePath ? (
                   <img
                     src={selectedCert.imagePath}
