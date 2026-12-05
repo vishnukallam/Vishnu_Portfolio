@@ -39,8 +39,8 @@ export const PROJECTS: ProjectItem[] = [
     illustrationType: 'konnect',
     accentShape: 'clover4',
     hoverShape: 'flower',
-    githubUrl: undefined,
-    liveUrl: undefined,
+    githubUrl: 'https://github.com/vishnukallam/DemographicSocial_app',
+    liveUrl: 'https://demographic-social-app-4.vercel.app/',
   },
   {
     id: 'blinkit-sales-dashboard',
