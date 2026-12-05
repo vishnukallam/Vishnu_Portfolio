@@ -65,7 +65,7 @@ export const PROJECTS: ProjectItem[] = [
     illustrationType: 'online-compiler',
     accentShape: 'gem',
     hoverShape: 'pixelCircle',
-    githubUrl: undefined,
-    liveUrl: undefined,
+    githubUrl: 'https://github.com/vishnukallam/OnlineCompilerPlatform',
+    liveUrl: 'https://onlinecompilerplatform.vercel.app/',
   },
 ];
