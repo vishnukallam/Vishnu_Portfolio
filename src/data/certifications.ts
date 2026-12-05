@@ -37,7 +37,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'Microsoft and LinkedIn',
     shape: 'clover4',
     hoverShape: 'cookie9',
-    imagePath: undefined,
+    imagePath: 'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/microsoft.pdf',
   },
   {
     id: 'advanced-python-pantech',
