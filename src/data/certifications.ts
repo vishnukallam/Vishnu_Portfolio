@@ -7,11 +7,12 @@ export interface CertificationItem {
   shape: MaterialShapeName;
   hoverShape: MaterialShapeName;
   /**
-   * Drop actual certificate image into `public/certificates/<filename>`
-   * and provide its path here (e.g., '/certificates/power-bi.png').
+   * Direct image URL or path under `public/certificates/<filename>`.
    * Leave undefined until uploaded so no fake image is shown.
    */
   imagePath?: string;
+  /** Optional source URL (e.g., GitHub repository file link) */
+  sourceUrl?: string;
 }
 
 export const CERTIFICATIONS: CertificationItem[] = [
@@ -37,7 +38,10 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'Microsoft and LinkedIn',
     shape: 'clover4',
     hoverShape: 'cookie9',
-    imagePath: undefined,
+    imagePath:
+      'https://raw.githubusercontent.com/vishnukallam/Vishnu_Portfolio/main/UserData/microsoft_page-0001.png',
+    sourceUrl:
+      'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/microsoft_page-0001.png',
   },
   {
     id: 'advanced-python-pantech',
@@ -45,7 +49,10 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'Pantech e Learning Pvt. Ltd.',
     shape: 'softBurst',
     hoverShape: 'sunny',
-    imagePath: undefined,
+    imagePath:
+      'https://raw.githubusercontent.com/vishnukallam/Vishnu_Portfolio/main/UserData/python%20certificate%20(Pytech)_page-0001.png',
+    sourceUrl:
+      'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/python%20certificate%20(Pytech)_page-0001.png',
   },
   {
     id: 'intro-gen-ai-google-cloud',

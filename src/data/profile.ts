@@ -45,5 +45,5 @@ export const PROFILE: ProfileData = {
   github: 'https://github.com/vishnukallam',
   resumePath: '/resume/Kallam_Vishnuvardhan_Reddy_Resume.pdf',
   resumeFileName: 'Kallam_Vishnuvardhan_Reddy_Resume.pdf',
-  profileImage: 'undefined',
+  profileImage: undefined,
 };

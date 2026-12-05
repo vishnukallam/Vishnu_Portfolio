@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Award, Eye, FileImage, X } from 'lucide-react';
+import { Award, ExternalLink, Eye, FileImage, X } from 'lucide-react';
 import { MorphingShape } from './MorphingShape';
 import { SectionHeader } from './SectionHeader';
 import { CERTIFICATIONS, type CertificationItem } from '../data/certifications';
@@ -226,6 +226,17 @@ export function Certifications() {
               </div>
 
               <div className="certs-modal__footer">
+                {selectedCert.sourceUrl && (
+                  <a
+                    href={selectedCert.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-tonal"
+                  >
+                    <span>View on GitHub</span>
+                    <ExternalLink size={15} aria-hidden="true" />
+                  </a>
+                )}
                 <button type="button" className="btn btn-primary" onClick={closeModal}>
                   Close Preview
                 </button>
