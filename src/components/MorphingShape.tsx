@@ -41,6 +41,8 @@ interface MorphingShapeProps {
   /** Spring stiffness for morphing */
   stiffness?: number;
   damping?: number;
+  /** Optional clipPath id to keep an SVG <clipPath> synced with morphing */
+  clipPathId?: string;
 }
 
 export function MorphingShape({
@@ -61,10 +63,12 @@ export function MorphingShape({
   activeShape,
   stiffness = 220,
   damping = 20,
+  clipPathId,
 }: MorphingShapeProps) {
   const prefersReducedMotion = useReducedMotion();
   const gradId = useId();
   const pathRef = useRef<SVGPathElement | null>(null);
+  const clipPathRef = useRef<SVGPathElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [hovered, setHovered] = useState(false);
   const [seqIndex, setSeqIndex] = useState(0);
@@ -96,17 +100,17 @@ export function MorphingShape({
     const toName = currentTarget;
 
     if (fromName === toName) {
-      if (pathRef.current) {
-        pathRef.current.setAttribute('d', getShapePath(toName));
-      }
+      const staticD = getShapePath(toName);
+      if (pathRef.current) pathRef.current.setAttribute('d', staticD);
+      if (clipPathRef.current) clipPathRef.current.setAttribute('d', staticD);
       return;
     }
 
     if (prefersReducedMotion) {
       prevShapeRef.current = toName;
-      if (pathRef.current) {
-        pathRef.current.setAttribute('d', getShapePath(toName));
-      }
+      const staticD = getShapePath(toName);
+      if (pathRef.current) pathRef.current.setAttribute('d', staticD);
+      if (clipPathRef.current) clipPathRef.current.setAttribute('d', staticD);
       return;
     }
 
@@ -124,11 +128,12 @@ export function MorphingShape({
       damping,
       mass: 0.9,
       onUpdate: (latest) => {
+        const nextD = interpolateNormalizedPaths(fromPath, toPath, latest);
         if (pathRef.current) {
-          pathRef.current.setAttribute(
-            'd',
-            interpolateNormalizedPaths(fromPath, toPath, latest),
-          );
+          pathRef.current.setAttribute('d', nextD);
+        }
+        if (clipPathRef.current) {
+          clipPathRef.current.setAttribute('d', nextD);
         }
         if (rotateStepDeg !== 0 && svgRef.current) {
           const deg = startRotation + (targetRotation - startRotation) * latest;
@@ -164,21 +169,28 @@ export function MorphingShape({
       onMouseEnter={hoverShape ? () => setHovered(true) : undefined}
       onMouseLeave={hoverShape ? () => setHovered(false) : undefined}
     >
-      {gradient && (
+      {(gradient || clipPathId) && (
         <defs>
-          <linearGradient
-            id={gradId}
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="100%"
-            gradientTransform={
-              gradient.angle !== undefined ? `rotate(${gradient.angle} 0.5 0.5)` : undefined
-            }
-          >
-            <stop offset="0%" stopColor={gradient.from} />
-            <stop offset="100%" stopColor={gradient.to} />
-          </linearGradient>
+          {gradient && (
+            <linearGradient
+              id={gradId}
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+              gradientTransform={
+                gradient.angle !== undefined ? `rotate(${gradient.angle} 0.5 0.5)` : undefined
+              }
+            >
+              <stop offset="0%" stopColor={gradient.from} />
+              <stop offset="100%" stopColor={gradient.to} />
+            </linearGradient>
+          )}
+          {clipPathId && (
+            <clipPath id={clipPathId}>
+              <path ref={clipPathRef} d={getShapePath(currentTarget)} />
+            </clipPath>
+          )}
         </defs>
       )}
       <path

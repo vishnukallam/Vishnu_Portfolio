@@ -4,7 +4,7 @@ import { ArrowDownRight, Download, Mail, Sparkles } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 import { MorphingShape } from './MorphingShape';
 import { PROFILE } from '../data/profile';
-import { getShapePath, type MaterialShapeName } from '../utils/materialShapes';
+import type { MaterialShapeName } from '../utils/materialShapes';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import './Hero.css';
 
@@ -12,7 +12,7 @@ interface HeroProps {
   onResumeClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-const PORTRAIT_SHAPES: MaterialShapeName[] = ['cookie9', 'clover4', 'softBurst', 'flower'];
+const PORTRAIT_SHAPES: MaterialShapeName[] = ['cookie9', 'square', 'softBurst', 'cookie12'];
 
 export function Hero({ onResumeClick }: HeroProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -193,12 +193,9 @@ export function Hero({ onResumeClick }: HeroProps) {
                     <stop offset="0%" stopColor="var(--accent)" />
                     <stop offset="100%" stopColor="var(--accent-2)" />
                   </linearGradient>
-                  <clipPath id="hero-portrait-clip">
-                    <path d={getShapePath(activePortraitShape)} />
-                  </clipPath>
                 </defs>
 
-                {/* Base expressive shape */}
+                {/* Base expressive shape + synced clipPath */}
                 <MorphingShapeAsClip
                   shape={activePortraitShape}
                   profileImage={PROFILE.profileImage}
@@ -254,16 +251,15 @@ function MorphingShapeAsClip({
         activeShape={shape}
         size={100}
         fill="var(--surface-container)"
-        stroke="url(#hero-portrait-grad)"
-        strokeWidth={1.8}
+        clipPathId="hero-portrait-clip"
       />
       {profileImage ? (
         <image
           href={profileImage}
-          x="4"
-          y="4"
-          width="92"
-          height="92"
+          x="5"
+          y="5"
+          width="90"
+          height="90"
           preserveAspectRatio="xMidYMid slice"
           clipPath="url(#hero-portrait-clip)"
         />
@@ -293,6 +289,15 @@ function MorphingShapeAsClip({
           </text>
         </g>
       )}
+      {/* Crisp Material 3 gradient frame rendered cleanly above the clipped photo */}
+      <MorphingShape
+        shape={shape}
+        activeShape={shape}
+        size={100}
+        fill="none"
+        stroke="url(#hero-portrait-grad)"
+        strokeWidth={2.2}
+      />
     </g>
   );
 }
