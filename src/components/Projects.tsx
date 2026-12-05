@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Eye, Lock, Monitor, Smartphone, X } from 'lucide-react';
+import { ExternalLink, Lock, Maximize2, Monitor, Smartphone, X } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
+import { InlineLivePreview } from './InlineLivePreview';
 import { MorphingShape } from './MorphingShape';
 import { ProjectIllustration } from './ProjectIllustration';
 import { SectionHeader } from './SectionHeader';
@@ -111,21 +112,11 @@ export function Projects() {
               >
                 <div className="projects__thumb-wrap">
                   {project.liveUrl ? (
-                    <button
-                      type="button"
-                      className="projects__thumb-btn"
-                      onClick={(e) => openPreview(project, e.currentTarget)}
-                      aria-label={`Open interactive live preview for ${project.title}`}
-                    >
-                      <ProjectIllustration
-                        type={project.illustrationType}
-                        hovered={isHovered}
-                      />
-                      <span className="projects__live-badge">
-                        <Eye size={14} aria-hidden="true" />
-                        <span>Click for Live Preview</span>
-                      </span>
-                    </button>
+                    <InlineLivePreview
+                      url={project.liveUrl}
+                      title={project.title}
+                      onExpand={(btn) => openPreview(project, btn)}
+                    />
                   ) : (
                     <ProjectIllustration
                       type={project.illustrationType}
@@ -186,8 +177,8 @@ export function Projects() {
                           className="btn btn-outline projects__btn"
                           onClick={(e) => openPreview(project, e.currentTarget)}
                         >
-                          <Eye size={15} aria-hidden="true" />
-                          <span>Live Preview</span>
+                          <Maximize2 size={15} aria-hidden="true" />
+                          <span>Expand Preview</span>
                         </button>
                         <a
                           href={project.liveUrl}
