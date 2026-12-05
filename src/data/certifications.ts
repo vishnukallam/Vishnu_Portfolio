@@ -69,8 +69,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     title: 'TIH-IoT CHANAKYA Fellowship Program 2024',
     issuer: 'TIH Foundation for IoT & IoE, IIT Bombay',
     issuedDate: '17 August 2025',
-    description:
-      'Completed the project "Magno Charge: Intelligent Auto Disconnect Charger" (2 Dec 2024 – 1 Oct 2025) under mentorship as part of the DST NM-ICPS TIH-IoT CHANAKYA Fellowship Program (Doc. No. HRD/CHANAKYA/CFP/2024/1/155).',
     shape: 'cookie9',
     hoverShape: 'burst',
     imagePath:
