@@ -88,7 +88,6 @@ export function App() {
         activeSection={activeSection}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onResumeClick={handleResumeClick}
         onResumePreviewClick={() => setResumePreviewOpen(true)}
         resumeButtonRef={navResumeBtnRef}
       />

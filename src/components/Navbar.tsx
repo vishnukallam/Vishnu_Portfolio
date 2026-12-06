@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Eye, Menu, X } from 'lucide-react';
+import { Eye, Menu, X } from 'lucide-react';
 import { MorphingShape } from './MorphingShape';
 import { ThemeToggle } from './ThemeToggle';
 import type { ThemeMode } from '../hooks/useTheme';
-import { PROFILE } from '../data/profile';
 import { NAV_ITEMS } from '../data/navigation';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import './Navbar.css';
@@ -13,7 +12,6 @@ interface NavbarProps {
   activeSection: string;
   theme: ThemeMode;
   onToggleTheme: () => void;
-  onResumeClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   onResumePreviewClick: () => void;
   resumeButtonRef: React.RefObject<HTMLButtonElement | null>;
 }
@@ -22,7 +20,6 @@ export function Navbar({
   activeSection,
   theme,
   onToggleTheme,
-  onResumeClick,
   onResumePreviewClick,
   resumeButtonRef,
 }: NavbarProps) {
@@ -155,18 +152,18 @@ export function Navbar({
                   );
                 })}
               </div>
-              <a
-                href={PROFILE.resumePath}
-                download={PROFILE.resumeFileName}
-                onClick={(e) => {
-                  onResumeClick(e);
+              <button
+                type="button"
+                onClick={() => {
                   setMobileOpen(false);
+                  onResumePreviewClick();
                 }}
                 className="btn btn-primary navbar__mobile-resume"
+                aria-label="Preview Resume"
               >
-                <Download size={16} aria-hidden="true" />
-                <span>Download Resume (PDF)</span>
-              </a>
+                <Eye size={16} aria-hidden="true" />
+                <span>Preview Resume (PDF)</span>
+              </button>
             </nav>
           </motion.div>
         )}
