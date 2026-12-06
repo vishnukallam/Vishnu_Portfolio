@@ -76,4 +76,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
     sourceUrl:
       'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/CFP20241155-certificate_page-0001.png',
   },
+  {
+    id: 'infosys-ict-data-analytics',
+    title: 'Certificate Course on Data Analytics',
+    issuer: 'Infosys Foundation & ICT Academy',
+    issuedDate: '22 September 2025',
+    shape: 'sunny',
+    hoverShape: 'cookie12',
+    imagePath:
+      'https://raw.githubusercontent.com/vishnukallam/Vishnu_Portfolio/main/UserData/ICT%20Infosys%20power%20Bi_page-0001.jpg',
+    sourceUrl:
+      'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/ICT%20Infosys%20power%20Bi_page-0001.jpg',
+  },
 ];
