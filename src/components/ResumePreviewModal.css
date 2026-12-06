@@ -1,0 +1,113 @@
+.resume-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: clamp(0.65rem, 2vw, 1.5rem);
+  background: rgba(10, 8, 16, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.resume-modal {
+  width: min(960px, 100%);
+  height: min(90vh, 840px);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--outline-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.resume-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-bottom: 1px solid var(--outline);
+}
+
+.resume-modal__title-wrap {
+  min-width: 0;
+}
+
+.resume-modal__eyebrow {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.resume-modal__title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text);
+}
+
+.resume-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.resume-modal__close:hover {
+  background: var(--surface-container-high);
+}
+
+.resume-modal__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0.85rem;
+  background: var(--surface-container);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.resume-modal__state {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.resume-modal__iframe {
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--outline-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  display: block;
+}
+
+.resume-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding: 0.9rem 1.35rem;
+  border-top: 1px solid var(--outline);
+}

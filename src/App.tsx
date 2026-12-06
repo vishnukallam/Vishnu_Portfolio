@@ -1,9 +1,10 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Info, X } from 'lucide-react';
 import { LoadingAnimation } from './components/LoadingAnimation';
 import { ScrollProgress } from './components/ScrollProgress';
 import { Navbar } from './components/Navbar';
+import { ResumePreviewModal } from './components/ResumePreviewModal';
 import { NAV_ITEMS } from './data/navigation';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -26,6 +27,8 @@ export function App() {
   const activeSection = useActiveSection(SECTION_IDS);
   const [loadingDone, setLoadingDone] = useState(false);
   const [resumeToast, setResumeToast] = useState<string | null>(null);
+  const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
+  const navResumeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   const handleLoaderComplete = useCallback(() => {
     setLoadingDone(true);
@@ -86,6 +89,14 @@ export function App() {
         theme={theme}
         onToggleTheme={toggleTheme}
         onResumeClick={handleResumeClick}
+        onResumePreviewClick={() => setResumePreviewOpen(true)}
+        resumeButtonRef={navResumeBtnRef}
+      />
+
+      <ResumePreviewModal
+        open={resumePreviewOpen}
+        onClose={() => setResumePreviewOpen(false)}
+        triggerRef={navResumeBtnRef}
       />
 
       <main id="main-content" tabIndex={-1}>

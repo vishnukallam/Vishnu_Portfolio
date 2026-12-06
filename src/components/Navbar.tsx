@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Download, Menu, X } from 'lucide-react';
+import { Download, Eye, Menu, X } from 'lucide-react';
 import { MorphingShape } from './MorphingShape';
 import { ThemeToggle } from './ThemeToggle';
 import type { ThemeMode } from '../hooks/useTheme';
@@ -14,6 +14,8 @@ interface NavbarProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onResumeClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
+  onResumePreviewClick: () => void;
+  resumeButtonRef: React.RefObject<HTMLButtonElement | null>;
 }
 
 export function Navbar({
@@ -21,6 +23,8 @@ export function Navbar({
   theme,
   onToggleTheme,
   onResumeClick,
+  onResumePreviewClick,
+  resumeButtonRef,
 }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -98,15 +102,16 @@ export function Navbar({
         </nav>
 
         <div className="navbar__actions">
-          <a
-            href={PROFILE.resumePath}
-            download={PROFILE.resumeFileName}
-            onClick={onResumeClick}
+          <button
+            ref={resumeButtonRef}
+            type="button"
+            onClick={onResumePreviewClick}
             className="btn btn-primary navbar__resume-btn"
+            aria-label="Preview Resume"
           >
-            <Download size={16} aria-hidden="true" />
+            <Eye size={16} aria-hidden="true" />
             <span>Resume</span>
-          </a>
+          </button>
 
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
