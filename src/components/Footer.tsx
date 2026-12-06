@@ -60,7 +60,7 @@ export function Footer() {
 
         <div className="footer__bottom">
           <p className="footer__copy">
-            &copy; {CURRENT_YEAR} {PROFILE.fullName}. Crafted with Material Design 3 expressive shapes.
+            &copy; {CURRENT_YEAR} {PROFILE.fullName}.
           </p>
 
           <div className="footer__socials" aria-label="Footer Social Links">
