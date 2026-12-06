@@ -33,23 +33,34 @@ export function App() {
 
   const handleResumeClick = useCallback(
     async (e: React.MouseEvent<HTMLAnchorElement>) => {
-      // Verify whether the PDF file actually exists before triggering download,
-      // preventing SPA HTML fallback from being downloaded as a fake PDF.
+      // Fetch as a PDF Blob so cross-origin URLs (e.g. raw.githubusercontent.com)
+      // still download cleanly with the desired filename.
       e.preventDefault();
       try {
-        const res = await fetch(PROFILE.resumePath, { method: 'HEAD' });
-        const contentType = res.headers.get('content-type') ?? '';
-        if (res.ok && contentType.includes('pdf')) {
+        const res = await fetch(PROFILE.resumePath);
+        const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+        const isPdfOrBinary =
+          contentType.includes('pdf') || contentType.includes('octet-stream');
+        if (res.ok && isPdfOrBinary) {
+          const buffer = await res.arrayBuffer();
+          const blob = new Blob([buffer], { type: 'application/pdf' });
+          const blobUrl = URL.createObjectURL(blob);
           const link = document.createElement('a');
-          link.href = PROFILE.resumePath;
+          link.href = blobUrl;
           link.download = PROFILE.resumeFileName;
           document.body.appendChild(link);
           link.click();
           document.body.removeChild(link);
+          window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
           return;
         }
       } catch {
-        // Fall through to placeholder notice
+        // Fall through to opening the GitHub resume URL or showing notice
+      }
+
+      if (PROFILE.resumeSourceUrl) {
+        window.open(PROFILE.resumeSourceUrl, '_blank', 'noopener,noreferrer');
+        return;
       }
 
       setResumeToast(

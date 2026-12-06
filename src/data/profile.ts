@@ -14,10 +14,11 @@ export interface ProfileData {
   linkedin: string;
   github: string;
   /**
-   * Drop your actual PDF at `public/resume/Kallam_Vishnuvardhan_Reddy_Resume.pdf`
-   * or update this path.
+   * Direct raw URL or local path under `public/resume/` for the resume PDF.
    */
   resumePath: string;
+  /** Optional GitHub source link for the resume PDF */
+  resumeSourceUrl?: string;
   resumeFileName: string;
   /**
    * Optional path to an uploaded headshot (e.g. '/images/profile.jpg').
@@ -43,8 +44,11 @@ export const PROFILE: ProfileData = {
   emailHref: 'mailto:kallamvishnuvardhan@gmail.com',
   linkedin: 'https://linkedin.com/in/vishnukallam',
   github: 'https://github.com/vishnukallam',
-  resumePath: '/resume/Kallam_Vishnuvardhan_Reddy_Resume.pdf',
-  resumeFileName: 'Kallam_Vishnuvardhan_Reddy_Resume.pdf',
+  resumePath:
+    'https://raw.githubusercontent.com/vishnukallam/Vishnu_Portfolio/main/UserData/Vishnu_resume.pdf',
+  resumeSourceUrl:
+    'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/UserData/Vishnu_resume.pdf',
+  resumeFileName: 'Vishnu_resume.pdf',
   profileImage:
     'https://raw.githubusercontent.com/vishnukallam/Vishnu_Portfolio/main/UserData/profille.png',
 };
