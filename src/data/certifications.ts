@@ -13,6 +13,8 @@ export interface CertificationItem {
    * Leave undefined until uploaded so no fake image is shown.
    */
   imagePath?: string;
+  /** Optional thumbnail object-fit override */
+  imageFit?: 'cover' | 'contain';
   /** Optional source URL (e.g., GitHub repository file link) */
   sourceUrl?: string;
 }
@@ -54,7 +56,10 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issuer: 'Google Cloud',
     shape: 'flower',
     hoverShape: 'puffy',
-    imagePath: undefined,
+    imagePath: '/certificates/google-cloud-gen-ai.jpg',
+    imageFit: 'contain',
+    sourceUrl:
+      'https://github.com/vishnukallam/Vishnu_Portfolio/blob/main/public/certificates/google-cloud-gen-ai.jpg',
   },
   {
     id: 'tih-iot-chanakya-fellowship',

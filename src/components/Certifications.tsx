@@ -116,7 +116,9 @@ export function Certifications() {
                       src={cert.imagePath}
                       alt={`${cert.title} certificate from ${cert.issuer}`}
                       loading="lazy"
-                      className="certs__preview-img"
+                      className={`certs__preview-img ${
+                        cert.imageFit === 'contain' ? 'certs__preview-img--contain' : ''
+                      }`}
                     />
                   ) : (
                     <div className="certs__placeholder" aria-hidden="true">

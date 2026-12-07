@@ -27,6 +27,12 @@
   border: 1px solid var(--outline);
 }
 
+.certs__preview-img--contain {
+  object-fit: contain;
+  object-position: center;
+  background: var(--surface-container);
+}
+
 .certs__placeholder {
   position: relative;
   height: 158px;
