@@ -19,14 +19,6 @@ export interface CertificationItem {
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    id: 'model-data-power-bi',
-    title: 'Model Data with Power BI',
-    issuer: 'Microsoft',
-    shape: 'cookie4',
-    hoverShape: 'square',
-    imagePath: undefined,
-  },
-  {
     id: 'git-github-letsupgrade',
     title: 'Git & GitHub',
     issuer: 'LetsUpgrade',
